@@ -1,3 +1,7 @@
+import dotenv from "dotenv";
+import { resolve } from "path";
+dotenv.config({ path: resolve(import.meta.dir, "../.env") });
+
 import { auth } from "@test-evals/auth";
 import { Hono } from "hono";
 import { cors } from "hono/cors";

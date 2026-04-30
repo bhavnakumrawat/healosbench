@@ -1,4 +1,15 @@
-import "dotenv/config";
+import dotenv from "dotenv";
+import { resolve } from "path";
+
+const envPaths = [
+  resolve(process.cwd(), "apps/server/.env"),
+  resolve(process.cwd(), ".env"),
+  resolve(import.meta.dir, "../../../apps/server/.env"),
+];
+for (const p of envPaths) {
+  dotenv.config({ path: p });
+}
+
 import { createEnv } from "@t3-oss/env-core";
 import { z } from "zod";
 
